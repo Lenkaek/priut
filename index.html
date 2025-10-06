@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetSearch 🐾 - Найди своего питомца</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+    --primary: #87CEEB;
+    --primary-light: #B0E2FF;
+    --primary-dark: #5F9EA0;
+    --secondary: #AFEEEE;
+    --accent: #48D1CC;
+    --success: #7FFFD4;
+    --warning: #FFD700;
+    --error: #FF6B6B;
+    --dark: #2F4F4F;
+    --light: #FFFFFF;
+    --lighter: #F8FDFF;
+    --gray: #E0F7FF;
+    --gray-dark: #A8D8EA;
+    --shadow: 0 15px 35px rgba(135, 206, 235, 0.15);
+    --shadow-lg: 0 20px 50px rgba(135, 206, 235, 0.25);
+    --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    --gradient-light: linear-gradient(135deg, #87CEEB15 0%, #AFEEEE15 100%);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: 
+        linear-gradient(rgba(248, 253, 255, 0.95), rgba(240, 250, 255, 0.98)),
+        url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 15% 20%, rgba(135, 206, 235, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(175, 238, 238, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(176, 226, 255, 0.05) 0%, transparent 50%);
+    z-index: -2;
+    animation: cloudFloat 30s ease-in-out infinite;
+}
+
+@keyframes cloudFloat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-20px) scale(1.02); }
+}
+
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.floating-element {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.3;
+    animation: gentleFloat 20s infinite ease-in-out;
+    filter: drop-shadow(0 5px 15px rgba(135, 206, 235, 0.3));
+    transition: all 0.5s ease;
+}
+
+.floating-element:hover {
+    opacity: 0.6;
+    transform: scale(1.2);
+}
+
+@keyframes gentleFloat {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg) scale(1);
+    }
+    33% { 
+        transform: translateY(-15px) rotate(5deg) scale(1.05);
+    }
+    66% { 
+        transform: translateY(10px) rotate(-5deg) scale(0.95);
+    }
+}
+
+/* Header Styles */
+.header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 25px 40px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    animation: gentleSlideDown 0.8s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient);
+    border-radius: 2px;
+}
+
+@keyframes gentleSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    font-size: 3em;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 20px rgba(135, 206, 235, 0.4));
+    animation: gentleBounce 3s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-5px) scale(1.05); }
+}
+
+.logo-text {
+    font-size: 2.2em;
+    font-weight: 700;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(135, 206, 235, 0.2);
+}
+
+.nav {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    background: rgba(176, 226, 255, 0.3);
+    border: 2px solid transparent;
+    color: var(--primary-dark);
+    padding: 14px 24px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient);
+    transition: left 0.4s ease;
+    z-index: -1;
+    opacity: 0.7;
+}
+
+.nav-btn:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-light);
+}
+
+.nav-btn:hover::before {
+    left: 0;
+}
+
+.nav-btn.active {
+    background: var(--gradient);
+    color: white;
+    border-color: var(--primary-light);
+    box-shadow: 0 8px 25px rgba(135, 206, 235, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Main Content */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+}
+
+.content-area {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(25px);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    animation: gentleFadeIn 0.6s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-light);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+@keyframes gentleFadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.98);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1);
+    }
+}
+
+.sidebar {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(25px);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+}
+
+/* Page Styles */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-title {
+    font-size: 2.4em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 5px 15px rgba(135, 206, 235, 0.2);
+    position: relative;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 70px;
+    height: 3px;
+    background: var(--gradient);
+    border-radius: 3px;
+    opacity: 0.7;
+}
+
+.page-subtitle {
+    color: var(--primary-dark);
+    margin-bottom: 35px;
+    font-size: 1.2em;
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 28px;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1em;
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid var(--gray);
+    border-radius: 15px;
+    font-size: 16px;
+    transition: all 0.4s ease;
+    background: rgba(255, 255, 255, 0.8);
+    color: var(--dark);
+    font-family: 'Inter', sans-serif;
+}
+
+.form-input::placeholder {
+    color: var(--gray-dark);
+    opacity: 0.7;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.15), var(--shadow);
+    transform: translateY(-2px);
+    background: white;
+}
+
+.form-textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* Button Styles */
+.btn {
+    background: var(--gradient);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-secondary {
+    background: rgba(176, 226, 255, 0.6);
+    color: var(--primary-dark);
+    border: 2px solid var(--primary-light);
+}
+
+.btn-secondary:hover {
+    background: rgba(176, 226, 255, 0.8);
+    transform: translateY(-3px);
+}
+
+/* Card Styles */
+.announcement-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-left: 5px solid var(--primary);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.announcement-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gradient-light);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+.announcement-card:hover::before {
+    opacity: 1;
+}
+
+.announcement-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+    border-left-color: var(--accent);
+    border-color: rgba(135, 206, 235, 0.5);
+}
+
+.announcement-card img {
+    border-radius: 12px;
+    border: 2px solid var(--gray);
+    transition: all 0.4s ease;
+}
+
+.announcement-card:hover img {
+    border-color: var(--primary-light);
+    transform: scale(1.03);
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid;
+}
+
+.status-new { background: rgba(135, 206, 235, 0.2); color: var(--primary-dark); border-color: rgba(135, 206, 235, 0.4); }
+.status-confirmed { background: rgba(127, 255, 212, 0.2); color: #20B2AA; border-color: rgba(127, 255, 212, 0.4); }
+.status-rejected { background: rgba(255, 107, 107, 0.2); color: var(--error); border-color: rgba(255, 107, 107, 0.4); }
+
+/* Alert Styles */
+.alert {
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    animation: gentleSlideIn 0.5s ease;
+    backdrop-filter: blur(10px);
+    border: 2px solid;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes gentleSlideIn {
+    from { 
+        opacity: 0; 
+        transform: translateX(-20px) scale(0.95);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateX(0) scale(1);
+    }
+}
+
+.alert-success {
+    background: rgba(127, 255, 212, 0.15);
+    color: #20B2AA;
+    border-color: rgba(127, 255, 212, 0.3);
+}
+
+.alert-error {
+    background: rgba(255, 107, 107, 0.15);
+    color: var(--error);
+    border-color: rgba(255, 107, 107, 0.3);
+}
+
+/* User Info */
+.user-info {
+    background: var(--gradient-light);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    position: relative;
+    overflow: hidden;
+}
+
+.user-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient);
+    opacity: 0.6;
+}
+
+.user-avatar {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    color: white;
+    box-shadow: 0 8px 20px rgba(135, 206, 235, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.4s ease;
+}
+
+.user-avatar:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 12px 30px rgba(135, 206, 235, 0.4);
+}
+
+/* Stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-light);
+}
+
+.stat-number {
+    font-size: 2.2em;
+    font-weight: 700;
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Admin Controls */
+.admin-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.admin-btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    backdrop-filter: blur(10px);
+}
+
+.admin-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(135, 206, 235, 0.2);
+}
+
+/* Floating animals initialization */
+.floating-element:nth-child(1) { content: '🐕'; top: 10%; left: 5%; animation-delay: 0s; }
+.floating-element:nth-child(2) { content: '🐈'; top: 20%; left: 85%; animation-delay: -2s; }
+.floating-element:nth-child(3) { content: '🐇'; top: 65%; left: 8%; animation-delay: -4s; }
+.floating-element:nth-child(4) { content: '🐾'; top: 35%; left: 92%; animation-delay: -6s; }
+.floating-element:nth-child(5) { content: '🐕‍🦺'; top: 80%; left: 75%; animation-delay: -8s; }
+.floating-element:nth-child(6) { content: '😺'; top: 45%; left: 60%; animation-delay: -10s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .nav-btn {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Additional gentle animations */
+.pulse {
+    animation: gentlePulse 2s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.bounce-in {
+    animation: gentleBounceIn 0.8s ease;
+}
+
+@keyframes gentleBounceIn {
+    0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+    60% { opacity: 1; transform: scale(1.05) translateY(-10px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Selection color */
+::selection {
+    background: rgba(135, 206, 235, 0.3);
+    color: var(--dark);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--lighter);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gradient);
+    border-radius: 4px;
+    border: 2px solid var(--lighter);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* Photo frame effect */
+.photo-frame {
+    border: 3px solid var(--gray);
+    border-radius: 15px;
+    padding: 6px;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: all 0.4s ease;
+}
+
+.photo-frame:hover {
+    border-color: var(--primary-light);
+    transform: rotate(-1deg) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation"></div>
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🐾</div>
+                    <div class="logo-text">PetSearch</div>
+                </div>
+                <div class="nav">
+                    <button class="nav-btn active" onclick="showPage('home')">
+                        <i class="fas fa-home"></i>Главная
+                    </button>
+                    <button class="nav-btn" onclick="showPage('register')">
+                        <i class="fas fa-user-plus"></i>Регистрация
+                    </button>
+                    <button class="nav-btn" onclick="showPage('login')">
+                        <i class="fas fa-sign-in-alt"></i>Вход
+                    </button>
+                    <button class="nav-btn" onclick="showPage('create-announcement')">
+                        <i class="fas fa-plus-circle"></i>Создать
+                    </button>
+                    <button class="nav-btn" onclick="showPage('my-announcements')">
+                        <i class="fas fa-list"></i>Мои объявления
+                    </button>
+                    <button class="nav-btn" onclick="showPage('admin')">
+                        <i class="fas fa-cog"></i>Админ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="content-area">
+                <!-- Home Page -->
+                <div id="home" class="page active">
+                    <h1 class="page-title">Найди своего питомца вместе с нами</h1>
+                    <p class="page-subtitle">Сервис помощи в поиске пропавших домашних животных</p>
+                    
+                    <div class="user-info" id="home-user-info" style="display: none;">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 id="welcome-user">Добро пожаловать!</h3>
+                        <p>Мы поможем найти вашего питомца</p>
+                    </div>
+
+                    <div style="text-align: center; margin: 40px 0;">
+                        <div style="font-size: 4em; margin-bottom: 20px;">🐕‍🦺🐈🐇</div>
+                        <h2 style="margin-bottom: 20px;">Каждый питомец важен</h2>
+                        <p style="color: var(--gray-dark); max-width: 600px; margin: 0 auto 30px;">
+                            PetSearch объединяет людей в поиске пропавших домашних животных. 
+                            Быстрое создание объявлений, моментальные уведомления и поддержка сообщества.
+                        </p>
+                        <button class="btn pulse" onclick="showPage('create-announcement')">
+                            <i class="fas fa-paw"></i>Сообщить о пропаже
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-announcements">0</div>
+                            <div>Всего объявлений</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="found-pets">0</div>
+                            <div>Найдено питомцев</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Register Page -->
+                <div id="register" class="page">
+                    <h1 class="page-title">Присоединяйтесь к PetSearch</h1>
+                    <p class="page-subtitle">Создайте аккаунт для поиска вашего питомца</p>
+                    
+                    <div id="register-alert"></div>
+                    
+                    <form onsubmit="registerUser(event)">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user"></i>ФИО
+                            </label>
+                            <input type="text" class="form-input" id="reg-fullname" placeholder="Иванов Иван Иванович" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-phone"></i>Телефон
+                            </label>
+                            <input type="tel" class="form-input" id="reg-phone" placeholder="+7 (999) 999-99-99" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i>Email
+                            </label>
+                            <input type="email" class="form-input" id="reg-email" placeholder="your@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user-circle"></i>Логин
+                            </label>
+                            <input type="text" class="form-input" id="reg-login" placeholder="Придумайте логин" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-lock"></i>Пароль
+                            </label>
+                            <input type="password" class="form-input" id="reg-password" placeholder="Не менее 6 символов" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-block">
+                            <i class="fas fa-user-plus"></i>Зарегистрироваться
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Login Page -->
+                <div id="login" class="page">
+                    <h1 class="page-title">Вход в систему</h1>
+                    <p class="page-subtitle">Войдите в свой аккаунт PetSearch</p>
+                    
+                    <div id="login-alert"></div>
+                    
+                    <form onsubmit="loginUser(event)">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user-circle"></i>Логин
+                            </label>
+                            <input type="text" class="form-input" id="login-username" placeholder="Введите ваш логин" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-lock"></i>Пароль
+                            </label>
+                            <input type="password" class="form-input" id="login-password" placeholder="Введите ваш пароль" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-block">
+                            <i class="fas fa-sign-in-alt"></i>Войти в систему
+                        </button>
+                    </form>
+                    
+                    <div style="text-align: center; margin-top: 25px; padding: 20px; background: var(--gradient-light); border-radius: 12px;">
+                        <h4 style="margin-bottom: 10px;">Демо-доступ</h4>
+                        <p><strong>Админ:</strong> admin / password</p>
+                        <p><strong>Пользователь:</strong> user / password</p>
+                    </div>
+                </div>
+
+                <!-- Create Announcement Page -->
+                <div id="create-announcement" class="page">
+                    <h1 class="page-title">Сообщить о пропаже</h1>
+                    <p class="page-subtitle">Заполните информацию о пропавшем питомце</p>
+                    
+                    <div id="create-alert"></div>
+                    
+                    <form onsubmit="createAnnouncement(event)">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-paw"></i>Описание животного
+                            </label>
+                            <textarea class="form-input form-textarea" id="animal-description" 
+                                      placeholder="Опишите породу, окрас, особые приметы, кличку, размеры..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-map-marker-alt"></i>Место пропажи
+                            </label>
+                            <input type="text" class="form-input" id="location" placeholder="Улица, район, город" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-calendar-alt"></i>Дата пропажи
+                            </label>
+                            <input type="date" class="form-input" id="date-lost" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-camera"></i>Фотография (необязательно)
+                            </label>
+                            <input type="file" class="form-input" id="photo" accept="image/*">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-block">
+                            <i class="fas fa-paper-plane"></i>Опубликовать объявление
+                        </button>
+                    </form>
+                </div>
+
+                <!-- My Announcements Page -->
+                <div id="my-announcements" class="page">
+                    <h1 class="page-title">Мои объявления</h1>
+                    <p class="page-subtitle">История ваших обращений</p>
+                    
+                    <div id="my-announcements-list"></div>
+                </div>
+
+                <!-- Admin Page -->
+                <div id="admin" class="page">
+                    <h1 class="page-title">Панель администратора</h1>
+                    <p class="page-subtitle">Модерация объявлений</p>
+                    
+                    <div id="admin-announcements-list"></div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3 style="margin-bottom: 20px; color: var(--dark);">Статистика</h3>
+                
+                <div class="user-info" id="sidebar-user-info" style="display: none;">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h4 id="sidebar-username">Пользователь</h4>
+                    <p id="sidebar-email">email@example.com</p>
+                    <button class="btn btn-secondary" onclick="logout()" style="margin-top: 10px; width: 100%;">
+                        <i class="fas fa-sign-out-alt"></i>Выйти
+                    </button>
+                </div>
+
+                <div id="sidebar-guest" style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 3em; margin-bottom: 15px;">🐾</div>
+                    <p>Войдите в систему для доступа ко всем функциям</p>
+                    <button class="btn" onclick="showPage('login')" style="margin-top: 15px; width: 100%;">
+                        <i class="fas fa-sign-in-alt"></i>Войти
+                    </button>
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <h4 style="margin-bottom: 15px;">Быстрые действия</h4>
+                    <button class="btn btn-secondary" onclick="showPage('create-announcement')" style="width: 100%; margin-bottom: 10px;">
+                        <i class="fas fa-plus"></i>Новое объявление
+                    </button>
+                    <button class="btn btn-secondary" onclick="showPage('my-announcements')" style="width: 100%;">
+                        <i class="fas fa-history"></i>Моя история
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize floating elements
+        function initFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.width = Math.random() * 100 + 50 + 'px';
+                element.style.height = element.style.width;
+                element.style.left = Math.random() * 100 + 'vw';
+                element.style.top = Math.random() * 100 + 'vh';
+                element.style.animationDelay = Math.random() * 20 + 's';
+                container.appendChild(element);
+            }
+        }
+
+        // Data management
+        let users = JSON.parse(localStorage.getItem('petsearch_users')) || [];
+        let announcements = JSON.parse(localStorage.getItem('petsearch_announcements')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('petsearch_currentUser')) || null;
+
+        // Create default users
+        if (!users.find(u => u.login === 'admin')) {
+            users.push({
+                id: 1,
+                full_name: 'Администратор Системы',
+                phone: '+79990000000',
+                email: 'admin@petsearch.ru',
+                login: 'admin',
+                password: 'password'
+            });
+        }
+        if (!users.find(u => u.login === 'user')) {
+            users.push({
+                id: 2,
+                full_name: 'Тестовый Пользователь',
+                phone: '+79991112233',
+                email: 'user@petsearch.ru',
+                login: 'user',
+                password: 'password'
+            });
+        }
+        localStorage.setItem('petsearch_users', JSON.stringify(users));
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            updateUI();
+        }
+
+        // Update interface
+        function updateUI() {
+            const sidebarUser = document.getElementById('sidebar-user-info');
+            const sidebarGuest = document.getElementById('sidebar-guest');
+            const homeUserInfo = document.getElementById('home-user-info');
+            
+            if (currentUser) {
+                sidebarUser.style.display = 'block';
+                sidebarGuest.style.display = 'none';
+                homeUserInfo.style.display = 'block';
+                
+                document.getElementById('sidebar-username').textContent = currentUser.full_name;
+                document.getElementById('sidebar-email').textContent = currentUser.email;
+                document.getElementById('welcome-user').textContent = `Добро пожаловать, ${currentUser.full_name.split(' ')[0]}!`;
+            } else {
+                sidebarUser.style.display = 'none';
+                sidebarGuest.style.display = 'block';
+                homeUserInfo.style.display = 'none';
+            }
+            
+            updateStats();
+            loadMyAnnouncements();
+            loadAdminAnnouncements();
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('total-announcements').textContent = announcements.length;
+            document.getElementById('found-pets').textContent = announcements.filter(a => a.status === 'confirmed').length;
+        }
+
+        // User registration
+        function registerUser(event) {
+            event.preventDefault();
+            
+            const user = {
+                id: Date.now(),
+                full_name: document.getElementById('reg-fullname').value,
+                phone: document.getElementById('reg-phone').value,
+                email: document.getElementById('reg-email').value,
+                login: document.getElementById('reg-login').value,
+                password: document.getElementById('reg-password').value
+            };
+
+            if (users.find(u => u.login === user.login)) {
+                showAlert('register-alert', 'Этот логин уже занят!', 'error');
+                return;
+            }
+
+            users.push(user);
+            localStorage.setItem('petsearch_users', JSON.stringify(users));
+            
+            showAlert('register-alert', '🎉 Регистрация успешна! Теперь вы можете войти.', 'success');
+            document.getElementById('register').querySelector('form').reset();
+            
+            setTimeout(() => showPage('login'), 2000);
+        }
+
+        // User login
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const login = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            const user = users.find(u => u.login === login && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('petsearch_currentUser', JSON.stringify(currentUser));
+                showAlert('login-alert', '✅ Вход успешен!', 'success');
+                showPage('home');
+                updateUI();
+            } else {
+                showAlert('login-alert', '❌ Неверный логин или пароль!', 'error');
+            }
+        }
+
+        // User logout
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('petsearch_currentUser');
+            showPage('home');
+            updateUI();
+            showAlert('home', '👋 Вы вышли из системы', 'success');
+        }
+
+        // Create announcement
+        function createAnnouncement(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                showAlert('create-alert', '🔐 Для создания объявления необходимо войти в систему!', 'error');
+                return;
+            }
+
+            const announcement = {
+                id: Date.now(),
+                user_id: currentUser.id,
+                user_full_name: currentUser.full_name,
+                animal_description: document.getElementById('animal-description').value,
+                location: document.getElementById('location').value,
+                date_lost: document.getElementById('date-lost').value,
+                photo: null,
+                status: 'new',
+                created_at: new Date().toISOString()
+            };
+
+            const fileInput = document.getElementById('photo');
+            if (fileInput.files[0]) {
+                announcement.photo = URL.createObjectURL(fileInput.files[0]);
+            }
+
+            announcements.push(announcement);
+            localStorage.setItem('petsearch_announcements', JSON.stringify(announcements));
+            
+            showAlert('create-alert', '📢 Объявление успешно создано и отправлено на модерацию!', 'success');
+            document.getElementById('create-announcement').querySelector('form').reset();
+            
+            updateStats();
+        }
+
+        // Load user announcements
+        function loadMyAnnouncements() {
+            const container = document.getElementById('my-announcements-list');
+            if (!currentUser) {
+                container.innerHTML = '<div class="alert">Для просмотра объявлений необходимо войти в систему.</div>';
+                return;
+            }
+
+            const userAnnouncements = announcements.filter(a => a.user_id === currentUser.id);
+            
+            if (userAnnouncements.length === 0) {
+                container.innerHTML = '<div class="alert">У вас пока нет объявлений.</div>';
+                return;
+            }
+
+            container.innerHTML = userAnnouncements.map(ann => `
+                <div class="announcement-card bounce-in">
+                    <div class="status-badge status-${ann.status}">
+                        ${ann.status === 'new' ? '🆕 Новое' : 
+                          ann.status === 'confirmed' ? '✅ Подтверждено' : '❌ Отклонено'}
+                    </div>
+                    <p><strong>🐾 Описание:</strong> ${ann.animal_description}</p>
+                    <p><strong>📍 Место:</strong> ${ann.location}</p>
+                    <p><strong>📅 Дата пропажи:</strong> ${ann.date_lost}</p>
+                    ${ann.photo ? `<img src="${ann.photo}" style="max-width: 200px; margin-top: 10px; border-radius: 8px; border: 3px solid var(--gray);">` : ''}
+                    <div style="margin-top: 15px;">
+                        <button class="admin-btn btn-error" onclick="deleteAnnouncement(${ann.id})">
+                            <i class="fas fa-trash"></i> Удалить
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Load admin announcements
+        function loadAdminAnnouncements() {
+            const container = document.getElementById('admin-announcements-list');
+            
+            if (!currentUser || currentUser.login !== 'admin') {
+                container.innerHTML = '<div class="alert">Доступ только для администратора.</div>';
+                return;
+            }
+
+            if (announcements.length === 0) {
+                container.innerHTML = '<div class="alert">Нет объявлений для модерации.</div>';
+                return;
+            }
+
+            container.innerHTML = announcements.map(ann => {
+                const user = users.find(u => u.id === ann.user_id);
+                return `
+                    <div class="announcement-card bounce-in">
+                        <div class="status-badge status-${ann.status}">
+                            ${ann.status === 'new' ? '🆕 Новое' : 
+                              ann.status === 'confirmed' ? '✅ Подтверждено' : '❌ Отклонено'}
+                        </div>
+                        <p><strong>👤 Владелец:</strong> ${user?.full_name || 'Неизвестно'}</p>
+                        <p><strong>🐾 Описание животного:</strong> ${ann.animal_description}</p>
+                        <p><strong>📍 Место пропажи:</strong> ${ann.location}</p>
+                        <p><strong>📅 Дата пропажи:</strong> ${ann.date_lost}</p>
+                        ${ann.photo ? `<img src="${ann.photo}" style="max-width: 200px; margin-top: 10px; border-radius: 8px; border: 3px solid var(--gray);">` : ''}
+                        ${ann.status === 'new' ? `
+                            <div class="admin-controls">
+                                <button class="admin-btn btn-success" onclick="updateAnnouncementStatus(${ann.id}, 'confirmed')">
+                                    <i class="fas fa-check"></i> Подтвердить
+                                </button>
+                                <button class="admin-btn btn-error" onclick="updateAnnouncementStatus(${ann.id}, 'rejected')">
+                                    <i class="fas fa-times"></i> Отклонить
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update announcement status
+        function updateAnnouncementStatus(announcementId, status) {
+            const announcement = announcements.find(a => a.id === announcementId);
+            if (announcement) {
+                announcement.status = status;
+                localStorage.setItem('petsearch_announcements', JSON.stringify(announcements));
+                loadAdminAnnouncements();
+                loadMyAnnouncements();
+                updateStats();
+            }
+        }
+
+              // Delete announcement
+        function deleteAnnouncement(announcementId) {
+            if (confirm('Вы уверены, что хотите удалить это объявление?')) {
+                announcements = announcements.filter(a => a.id !== announcementId);
+                localStorage.setItem('petsearch_announcements', JSON.stringify(announcements));
+                loadMyAnnouncements();
+                loadAdminAnnouncements();
+                updateStats();
+                showAlert('my-announcements', '🗑️ Объявление удалено', 'success');
+            }
+        }
+
+        // Show alert
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = message;
+            
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initFloatingElements();
+            updateUI();
+            
+            // Add sample announcements for demo
+            if (announcements.length === 0) {
+                announcements.push({
+                    id: 1001,
+                    user_id: 2,
+                    user_full_name: 'Тестовый Пользователь',
+                    animal_description: 'Рыжий кот, кличка Барсик, пропал в районе центрального парка. На ошейнике синий колокольчик.',
+                    location: 'ул. Центральная, д. 15',
+                    date_lost: '2024-01-15',
+                    photo: null,
+                    status: 'confirmed',
+                    created_at: new Date().toISOString()
+                });
+                
+                announcements.push({
+                    id: 1002,
+                    user_id: 2,
+                    user_full_name: 'Тестовый Пользователь',
+                    animal_description: 'Белая собака породы вест-хайленд-уайт-терьер, кличка Пушинка. Очень дружелюбная.',
+                    location: 'пр. Ленина, 45',
+                    date_lost: '2024-01-10',
+                    photo: null,
+                    status: 'new',
+                    created_at: new Date().toISOString()
+                });
+                
+                localStorage.setItem('petsearch_announcements', JSON.stringify(announcements));
+            }
+            
+            // Auto-login for demo
+            if (!currentUser && window.location.hash === '#demo') {
+                const demoUser = users.find(u => u.login === 'user');
+                if (demoUser) {
+                    currentUser = demoUser;
+                    localStorage.setItem('petsearch_currentUser', JSON.stringify(currentUser));
+                    updateUI();
+                    showAlert('home', '👋 Демо-режим активирован!', 'success');
+                }
+            }
+            
+            updateStats();
+        });
+
+        // Add smooth scrolling for better UX
+        function smoothScrollTo(element) {
+            element.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Enhanced page navigation with smooth scroll
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(pageId);
+            targetPage.classList.add('active');
+            event.target.classList.add('active');
+            
+            // Smooth scroll to top
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            updateUI();
+        }
+        function initFloatingElements() {
+    const container = document.getElementById('floatingElements');
+    const animals = ['🐕', '🐈', '🐇', '🐾', '🐕‍🦺', '😺', '🐩', '🧸'];
+    
+    for (let i = 0; i < 8; i++) {
+        const element = document.createElement('div');
+        element.className = 'floating-element';
+        element.textContent = animals[i];
+        element.style.fontSize = (Math.random() * 12 + 20) + 'px';
+        element.style.left = Math.random() * 90 + 5 + 'vw';
+        element.style.top = Math.random() * 90 + 5 + 'vh';
+        element.style.animationDelay = Math.random() * 10 + 's';
+        element.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        container.appendChild(element);
+    }
+}
+    </script>
+</body>
+</html>
